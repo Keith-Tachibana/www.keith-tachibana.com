@@ -87,12 +87,20 @@
     <!-- Hero Section -->
     <section id="hero" class="hero section dark-background">
 
-      <picture>
-        <source srcset="/assets/images/home-bg.webp" type="image/webp">
-        <img src="/assets/images/home-bg.png" alt="" data-aos="fade-in">
-      </picture>
+      <!-- Parallax video background. The poster picture shows until the video plays,
+           and stays on its own for reduced-motion, data-saver and no-JS visitors.
+           Video sources are added by assets/js/custom.js. -->
+      <div class="hero-media" aria-hidden="true">
+        <picture>
+          <source srcset="/assets/videos/hero-network-poster.webp" type="image/webp">
+          <img src="/assets/videos/hero-network-poster.jpg" alt="" width="1280" height="720">
+        </picture>
+        <video class="hero-video" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"
+               data-src-desktop="/assets/videos/hero-network-1280" data-src-mobile="/assets/videos/hero-network-854"></video>
+      </div>
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="hero-content">
         <h2>Keith Tachibana</h2>
         <p>I'm <span class="typed" data-typed-items="A Software Engineer, A Problem Solver, A Team Player">A Software Engineer</span></p>
         <p class="hero-tagline">Full-Stack Web Developer, Computer Science Graduate, Tech Enthusiast.</p>
@@ -104,6 +112,7 @@
           <a href="https://www.linkedin.com/in/keithtachibana/" target="_blank" rel="noreferrer" title="Connect with Keith on LinkedIn" aria-label="Connect with Keith on LinkedIn"><i class="bi bi-linkedin"></i></a>
           <a href="https://x.com/Keith_Tachibana/" target="_blank" rel="noreferrer" title="Connect with Keith on X (Twitter)" aria-label="Connect with Keith on X (Twitter)"><i class="bi bi-twitter-x"></i></a>
         </div>
+        </div><!-- /.hero-content -->
       </div>
 
     </section><!-- /Hero Section -->
