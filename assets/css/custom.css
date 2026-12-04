@@ -71,14 +71,53 @@ body {
 /*--------------------------------------------------------------
 # Hero
 --------------------------------------------------------------*/
-.hero picture img {
+/* Parallax video background: .hero-media moves slower than the page (see custom.js) */
+.hero {
+  overflow: hidden;
+}
+
+.hero .hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: #0a090a;
+  will-change: transform;
+}
+
+.hero .hero-media img,
+.hero .hero-media video {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: 1;
+}
+
+.hero .hero-media video {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.hero .hero-media video.is-playing {
+  opacity: 1;
+}
+
+.hero .hero-content {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-media video {
+    display: none;
+  }
+
+  .hero .hero-media,
+  .hero .hero-content {
+    transform: none !important;
+    opacity: 1 !important;
+    will-change: auto;
+  }
 }
 
 .hero .hero-tagline {
