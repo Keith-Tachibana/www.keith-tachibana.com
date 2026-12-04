@@ -1,0 +1,313 @@
+/**
+* Keith Tachibana's customizations for the Folio template.
+* Loaded after assets/css/main.css. Keep template files untouched so future
+* Folio updates can be dropped in, and put site-specific changes here.
+*/
+
+/*--------------------------------------------------------------
+# Fonts & Colors (dark theme with red accent, carried over from the old site)
+# Delete this block to get the template's default light theme back.
+--------------------------------------------------------------*/
+:root {
+  --default-font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --heading-font: "Playfair Display", serif;
+  --nav-font: "Poppins", sans-serif;
+
+  --background-color: #111111;
+  --default-color: #d4d4d4;
+  --heading-color: #ffffff;
+  --accent-color: #e02d00;
+  --surface-color: #1c1c1c;
+  --contrast-color: #ffffff;
+
+  --nav-color: rgba(255, 255, 255, 0.7);
+  --nav-hover-color: #ffffff;
+  --nav-mobile-background-color: #1c1c1c;
+  --nav-dropdown-background-color: #1c1c1c;
+  --nav-dropdown-color: #d4d4d4;
+  --nav-dropdown-hover-color: #e02d00;
+}
+
+.light-background {
+  --background-color: #1b1b1b;
+  --surface-color: #262626;
+}
+
+.dark-background {
+  --background-color: #000000;
+  --default-color: #ffffff;
+  --heading-color: #ffffff;
+  --surface-color: #1c1c1c;
+  --contrast-color: #ffffff;
+}
+
+.scrolled .header {
+  --background-color: rgba(17, 17, 17, 0.9);
+}
+
+body {
+  font-weight: 300;
+}
+
+/* Form fields on the dark background */
+.contact .php-email-form input[type=text],
+.contact .php-email-form input[type=email],
+.contact .php-email-form textarea {
+  color: var(--default-color);
+}
+
+.contact .php-email-form input::placeholder,
+.contact .php-email-form textarea::placeholder {
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
+}
+
+/*--------------------------------------------------------------
+# Header logo
+--------------------------------------------------------------*/
+.header .logo img {
+  max-height: 40px;
+}
+
+/*--------------------------------------------------------------
+# Hero
+--------------------------------------------------------------*/
+.hero picture img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero .hero-tagline {
+  color: var(--accent-color);
+  font-size: 20px;
+  margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .hero .hero-tagline {
+    font-size: 16px;
+  }
+}
+
+/*--------------------------------------------------------------
+# About
+--------------------------------------------------------------*/
+.about .content p {
+  line-height: 1.8;
+}
+
+.about .resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 24px;
+  border-radius: 50px;
+  background: var(--accent-color);
+  color: var(--contrast-color);
+  font-family: var(--nav-font);
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.about .resume-btn:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 20%);
+  color: var(--contrast-color);
+}
+
+/*--------------------------------------------------------------
+# Skills (Keith's section, not part of the template)
+--------------------------------------------------------------*/
+.skills .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 2rem 1rem;
+  justify-items: center;
+}
+
+.skills .skill-item {
+  margin: 0;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.skills .skill-item img {
+  width: 128px;
+  height: 128px;
+  object-fit: contain;
+}
+
+.skills .skill-item figcaption {
+  margin-top: 10px;
+  font-family: var(--nav-font);
+  color: var(--heading-color);
+}
+
+.skills .skill-item:hover {
+  animation: skill-shake 0.5s;
+}
+
+.skills .skill-item:hover figcaption {
+  color: var(--accent-color);
+}
+
+@keyframes skill-shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills .skill-item:hover {
+    animation: none;
+  }
+}
+
+/*--------------------------------------------------------------
+# Portfolio (three links on the hover overlay, description under the image)
+--------------------------------------------------------------*/
+.portfolio .portfolio-content picture img {
+  transition: 0.3s;
+  width: 100%;
+}
+
+.portfolio .portfolio-content:hover picture img {
+  transform: scale(1.1);
+}
+
+.portfolio .portfolio-content .portfolio-info .portfolio-links {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.portfolio .portfolio-content .portfolio-info .portfolio-links a {
+  font-size: 28px;
+  color: #ffffff;
+  line-height: 1;
+  transition: 0.3s;
+}
+
+.portfolio .portfolio-content .portfolio-info .portfolio-links a:hover {
+  color: var(--accent-color);
+}
+
+/* Show the overlay links to keyboard users too */
+.portfolio .portfolio-content:focus-within .portfolio-info {
+  opacity: 1;
+}
+
+.portfolio .portfolio-description {
+  padding: 15px 0 0 0;
+}
+
+.portfolio .portfolio-description h5 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.portfolio .portfolio-description h5 em {
+  font-family: var(--default-font);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.portfolio .portfolio-description p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/*--------------------------------------------------------------
+# Journal (Keith's "Quick Bio" cards and the journal pages)
+--------------------------------------------------------------*/
+.journal .journal-item {
+  background: var(--surface-color);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.journal .journal-item:hover {
+  transform: translateY(-5px);
+}
+
+.journal .journal-img img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.journal .journal-txt {
+  padding: 25px;
+}
+
+.journal .journal-txt h4 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.journal .journal-txt h4 a {
+  color: var(--heading-color);
+}
+
+.journal .journal-txt h4 a:hover {
+  color: var(--accent-color);
+}
+
+.journal .journal-txt p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.journal .readmore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.journal-entry .journal-figure {
+  margin-bottom: 30px;
+}
+
+.journal-entry .journal-figure img {
+  width: 100%;
+}
+
+.journal-entry .journal-figure figcaption {
+  padding-top: 10px;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+}
+
+.journal-entry .journal-content p,
+.journal-entry .journal-content li {
+  line-height: 1.8;
+}
+
+.journal-entry .journal-content .list-items {
+  margin-bottom: 1.5rem;
+}
+
+.journal-entry .journal-content .list-items li {
+  margin-bottom: 8px;
+}
