@@ -94,7 +94,13 @@ body {
   object-fit: cover;
 }
 
+/* main.css gives every .hero img z-index 1, so lift the video above the poster */
+.hero .hero-media img {
+  z-index: 1;
+}
+
 .hero .hero-media video {
+  z-index: 2;
   opacity: 0;
   transition: opacity 1.2s ease;
 }

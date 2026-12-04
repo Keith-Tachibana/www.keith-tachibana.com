@@ -65,7 +65,7 @@
   let ticking = false;
   function updateParallax() {
     ticking = false;
-    if (reduceMotion.matches) return;
+    if (reduceMotion.matches || saveData) return; // data saver: static hero too
     const h = hero.offsetHeight;
     const y = Math.min(Math.max(window.scrollY, 0), h);
     media.style.transform = `translate3d(0, ${(y * 0.45).toFixed(1)}px, 0)`;
@@ -91,9 +91,11 @@
       media.style.transform = '';
       if (content) { content.style.transform = ''; content.style.opacity = ''; }
     } else {
-      saveData || loadVideo();
-      playVideo();
-      updateParallax();
+      if (!saveData) {
+        loadVideo();
+        playVideo();
+        updateParallax();
+      }
     }
   });
 
