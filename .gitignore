@@ -4,7 +4,7 @@
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 node_modules
 .vscode
-.idea
+.ideaBB
 .DS_Store
 # User-specific files
 *.rsuser
@@ -29,7 +29,7 @@ x86/
 [Aa][Rr][Mm]/
 [Aa][Rr][Mm]64/
 bld/
-[Bb]in/
+[Bb]in/A
 [Oo]bj/
 [Ll]og/
 [Ll]ogs/
