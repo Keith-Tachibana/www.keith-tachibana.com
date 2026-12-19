@@ -42,6 +42,10 @@
     });
     video.dataset.loaded = 'true';
     video.muted = true; // required for autoplay on iOS/Chrome
+    video.defaultMuted = true; // keeps the muted state even when load() resets the video
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.autoplay = true; // lets the browser start it on its own, even if play() fails
     video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
     video.load();
     playVideo();
@@ -50,7 +54,7 @@
   function playVideo() {
     if (!video || !video.dataset.loaded || reduceMotion.matches || !heroVisible) return;
     const p = video.play();
-    if (p && p.catch) p.catch(() => { /* autoplay blocked: poster stays */ });
+    if (p && p.catch) p.catch(err => console.warn('Hero video play() failed:', err.name, err.message));
   }
 
   if (video && !reduceMotion.matches && !saveData) loadVideo();

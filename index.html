@@ -98,10 +98,12 @@
               </ul>
             </li>
             <li class="dropdown">
-              <a href="#journal"
+const v = document.querySelector('video');
+console.table({src: v.currentSrc, muted: v.muted, autoplay: v.autoplay, paused: v.paused, readyState: v.readyState, error: v.error && v.error.code});
+v.play().then(() => console.log('PLAYING')).catch(e => console.log('BLOCKED:', e.name, e.message));              <a href="#journal"
                 ><span>Journal</span>
                 <i class="bi bi-chevron-down toggle-dropdown"></i
-              ></a>
+              ></a>matchMedia('(prefers-reduced-motion: reduce)').matches
               <ul>
                 <li><a href="/personal.html">My Personal Story</a></li>
                 <li><a href="/developer.html">My Developer's Story</a></li>
@@ -133,15 +135,17 @@
               height="720" />
           </picture>
           <video
-            class="hero-video"
-            muted
-            loop
-            playsinline
-            preload="none"
-            disablepictureinpicture
-            tabindex="-1"
-            data-src-desktop="/assets/videos/hero-network-1280"
-            data-src-mobile="/assets/videos/hero-network-854"></video>
+	          class="hero-video"
+	          muted
+	          loop
+	          playsinline
+	          preload="none"
+	          disablepictureinpicture
+	          tabindex="-1"
+	          data-src-desktop="/assets/videos/hero-network-1280"
+	          data-src-mobile="/assets/videos/hero-network-854">
+	          aria-hidden="true"
+          </video>
         </div>
 
         <div class="container" data-aos="fade-up" data-aos-delay="100">
