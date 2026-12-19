@@ -97,6 +97,7 @@ body {
 .hero .hero-media video {
   opacity: 0;
   transition: opacity 1.2s ease;
+  z-index: 2;
 }
 
 .hero .hero-media video.is-playing {
