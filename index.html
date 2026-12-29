@@ -21,8 +21,14 @@
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5BBAD5" />
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com"
+      rel="preconnect"
+      crossorigin="anonymous" />
+    <link
+      href="https://fonts.gstatic.com"
+      rel="preconnect"
+      crossorigin="anonymous" />
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet" />
@@ -68,27 +74,47 @@
             <li><a href="#services">CS Courses</a></li>
             <li><a href="#skills">Skills</a></li>
             <li class="dropdown">
-              <a href="#portfolio"><span>Portfolio</span>
-	              <i class="bi bi-chevron-down toggle-dropdown"></i>
-	            </a>
+              <a href="#portfolio"
+                ><span>Portfolio</span>
+                <i class="bi bi-chevron-down toggle-dropdown"></i>
+              </a>
               <ul>
                 <li><a href="https://ezfit.keith-tachibana.com/">EZ-FIT</a></li>
-                <li><a href="https://flashcards.keith-tachibana.com/">Flash Cards Study Aid</a></li>
-                <li><a href="/portfolio/memoryMatch/index.html">Memory Matching Card Game</a></li>
-                <li><a href="https://metalink.keith-tachibana.com/">Metalink</a></li>
-                <li><a href="https://metalshop.keith-tachibana.com/">Metalshop Online</a></li>
-                <li><a href="https://grades.keith-tachibana.com/">Student Grading Table</a></li>
+                <li>
+                  <a href="https://flashcards.keith-tachibana.com/"
+                    >Flash Cards Study Aid</a
+                  >
+                </li>
+                <li>
+                  <a href="/portfolio/memoryMatch/index.html"
+                    >Memory Matching Card Game</a
+                  >
+                </li>
+                <li>
+                  <a href="https://metalink.keith-tachibana.com/">Metalink</a>
+                </li>
+                <li>
+                  <a href="https://metalshop.keith-tachibana.com/"
+                    >Metalshop Online</a
+                  >
+                </li>
+                <li>
+                  <a href="https://grades.keith-tachibana.com/"
+                    >Student Grading Table</a
+                  >
+                </li>
               </ul>
             </li>
             <li class="dropdown">
-              <a href="#journal"><span>Journal</span>
-							  <i class="bi bi-chevron-down toggle-dropdown"></i>
+              <a href="#journal"
+                ><span>Journal</span>
+                <i class="bi bi-chevron-down toggle-dropdown"></i>
               </a>
               <ul>
-	              <li><a href="/personal.html">My Personal Story</a></li>
-	              <li><a href="/developer.html">My Developer's Story</a></li>
-	              <li><a href="/technology.html">My Hardware</a></li>
-	            </ul>
+                <li><a href="/personal.html">My Personal Story</a></li>
+                <li><a href="/developer.html">My Developer's Story</a></li>
+                <li><a href="/technology.html">My Hardware</a></li>
+              </ul>
             </li>
             <li><a href="#contact">Contact</a></li>
           </ul>
@@ -115,17 +141,16 @@
               height="720" />
           </picture>
           <video
-	          class="hero-video"
-	          muted
-	          loop
-	          playsinline
-	          preload="none"
-	          disablepictureinpicture
-	          tabindex="-1"
-	          data-src-desktop="/assets/videos/hero-network-1280"
-	          data-src-mobile="/assets/videos/hero-network-854"
-	          aria-hidden="true">
-          </video>
+            class="hero-video"
+            muted
+            loop
+            playsinline
+            preload="none"
+            disablepictureinpicture
+            tabindex="-1"
+            data-src-desktop="/assets/videos/hero-network-1280"
+            data-src-mobile="/assets/videos/hero-network-854"
+            aria-hidden="true"></video>
         </div>
 
         <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -136,7 +161,8 @@
               <span
                 class="typed"
                 data-typed-items="A Software Engineer, A Problem Solver, A Team Player"
-              >A Software Engineer</span>
+                >A Software Engineer</span
+              >
             </p>
             <p class="hero-tagline">
               Full-Stack Web Developer, Computer Science Graduate, Tech
@@ -295,215 +321,251 @@
         <!-- End Section Title -->
 
         <div class="container">
-          <div class="row gy-4">
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="100">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-question-square"></i>
+          <div
+            class="swiper init-swiper"
+            style="
+              --swiper-theme-color: var(--accent-color);
+              --swiper-pagination-bullet-inactive-color: var(--default-color);
+              --swiper-pagination-bullet-inactive-opacity: 0.4;
+            ">
+            <script type="application/json" class="swiper-config">
+              {
+                "loop": true,
+                "speed": 600,
+                "autoplay": { "delay": 4000, "pauseOnMouseEnter": true },
+                "spaceBetween": 24,
+                "slidesPerView": 1,
+                "effect": "coverflow",
+                "coverFlowEffect": {
+                  "rotate": 50,
+                  "stretch": 0,
+                  "depth": 100,
+                  "modifier": 1,
+                  "slideShadows": true
+                },
+                "breakpoints": {
+                  "768": { "slidesPerView": 2 },
+                  "992": { "slidesPerView": 3 }
+                },
+                "pagination": { "el": ".swiper-pagination", "clickable": true }
+              }
+            </script>
+            <div class="swiper-wrapper">
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="100">
+                <div class="icon flex-shrink-0">
+                  <i class="bi bi-question-square"></i>
+                </div>
+                <div>
+                  <h4 class="title">Boolean Algebra & Logic</h4>
+                  <p class="description">
+                    Relations and their properties; Boolean algebra, formal
+                    languages; finite automata
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 class="title">Boolean Algebra & Logic</h4>
-                <p class="description">
-                  Relations and their properties; Boolean algebra, formal
-                  languages; finite automata
-                </p>
-              </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="200">
-              <div class="icon flex-shrink-0"><i class="bi bi-lock"></i></div>
-              <div>
-                <h4 class="title">Computer Security</h4>
-                <p class="description">
-                  Authorization, authentication, data integrity, malware,
-                  operating systems security, network security, web security,
-                  and basic cryptography
-                </p>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="200">
+                <div class="icon flex-shrink-0"><i class="bi bi-lock"></i></div>
+                <div>
+                  <h4 class="title">Computer Security</h4>
+                  <p class="description">
+                    Authorization, authentication, data integrity, malware,
+                    operating systems security, network security, web security,
+                    and basic cryptography
+                  </p>
+                </div>
               </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="300">
-              <div class="icon flex-shrink-0"><i class="bi bi-cpu"></i></div>
-              <div>
-                <h4 class="title">Computer Systems Architecture</h4>
-                <p class="description">
-                  Study of architectural issues and their relation to technology
-                  and software: design of processor, interconnections, and
-                  memory hierarchies
-                </p>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="300">
+                <div class="icon flex-shrink-0"><i class="bi bi-cpu"></i></div>
+                <div>
+                  <h4 class="title">Computer Systems Architecture</h4>
+                  <p class="description">
+                    Study of architectural issues and their relation to
+                    technology and software: design of processor,
+                    interconnections, and memory hierarchies
+                  </p>
+                </div>
               </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="100">
-              <div class="icon flex-shrink-0"><i class="bi bi-wifi"></i></div>
-              <div>
-                <h4 class="title">Computer and Communication Networks</h4>
-                <p class="description">
-                  Internet architecture, protocols, and services; advanced
-                  concepts of IP and TCP, including addressing, internetworking,
-                  forwarding, routing, and implementations of flow and
-                  congestion control
-                </p>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="100">
+                <div class="icon flex-shrink-0"><i class="bi bi-wifi"></i></div>
+                <div>
+                  <h4 class="title">Computer and Communication Networks</h4>
+                  <p class="description">
+                    Internet architecture, protocols, and services; advanced
+                    concepts of IP and TCP, including addressing,
+                    internetworking, forwarding, routing, and implementations of
+                    flow and congestion control
+                  </p>
+                </div>
               </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="200">
-              <div class="icon flex-shrink-0"><i class="bi bi-table"></i></div>
-              <div>
-                <h4 class="title">Data Structures with Applications</h4>
-                <p class="description">
-                  Data structures and their associated management algorithms,
-                  including their application and analysis
-                </p>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="200">
+                <div class="icon flex-shrink-0">
+                  <i class="bi bi-table"></i>
+                </div>
+                <div>
+                  <h4 class="title">Data Structures with Applications</h4>
+                  <p class="description">
+                    Data structures and their associated management algorithms,
+                    including their application and analysis
+                  </p>
+                </div>
               </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="300">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-sort-numeric-up"></i>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="300">
+                <div class="icon flex-shrink-0">
+                  <i class="bi bi-sort-numeric-up"></i>
+                </div>
+                <div>
+                  <h4 class="title">Fundamentals of Algorithms</h4>
+                  <p class="description">
+                    Fundamental concepts in the design and analysis of
+                    algorithms, including greedy algorithms, deterministic and
+                    randomized graph algorithms, models of network flow, and
+                    NP-completeness
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 class="title">Fundamentals of Algorithms</h4>
-                <p class="description">
-                  Fundamental concepts in the design and analysis of algorithms,
-                  including greedy algorithms, deterministic and randomized
-                  graph algorithms, models of network flow, and NP-completeness
-                </p>
-              </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="100">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-person-bounding-box"></i>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="100">
+                <div class="icon flex-shrink-0">
+                  <i class="bi bi-person-bounding-box"></i>
+                </div>
+                <div>
+                  <h4 class="title">Intro to Artificial Intelligence</h4>
+                  <p class="description">
+                    The study of theories and computational models for systems
+                    which behave and act in an intelligent manner, including
+                    knowledge representation, search, deduction, planning, and
+                    probabilistic reasoning
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 class="title">Intro to Artificial Intelligence</h4>
-                <p class="description">
-                  The study of theories and computational models for systems
-                  which behave and act in an intelligent manner, including
-                  knowledge representation, search, deduction, planning, and
-                  probabilistic reasoning
-                </p>
-              </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="200">
-              <div class="icon flex-shrink-0"><i class="bi bi-layers"></i></div>
-              <div>
-                <h4 class="title">Intro to Linear Algebra</h4>
-                <p class="description">
-                  Systems of linear equations, matrix operations, determinants,
-                  eigenvalues and eigenvectors, vector spaces, subspaces, and
-                  dimension
-                </p>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="200">
+                <div class="icon flex-shrink-0">
+                  <i class="bi bi-layers"></i>
+                </div>
+                <div>
+                  <h4 class="title">Intro to Linear Algebra</h4>
+                  <p class="description">
+                    Systems of linear equations, matrix operations,
+                    determinants, eigenvalues and eigenvectors, vector spaces,
+                    subspaces, and dimension
+                  </p>
+                </div>
               </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="300">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-broadcast"></i>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="300">
+                <div class="icon flex-shrink-0">
+                  <i class="bi bi-broadcast"></i>
+                </div>
+                <div>
+                  <h4 class="title">Intro to the Internet of Things (IoT)</h4>
+                  <p class="description">
+                    A comprehensive understanding of the hardware and software
+                    technology, the communication protocols, and the security
+                    and privacy requirements underlying the IoT ecosystem
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 class="title">Intro to the Internet of Things (IoT)</h4>
-                <p class="description">
-                  A comprehensive understanding of the hardware and software
-                  technology, the communication protocols, and the security and
-                  privacy requirements underlying the IoT ecosystem
-                </p>
-              </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="100">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-diagram-3"></i>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="100">
+                <div class="icon flex-shrink-0">
+                  <i class="bi bi-diagram-3"></i>
+                </div>
+                <div>
+                  <h4 class="title">Machine Learning and Data Mining</h4>
+                  <p class="description">
+                    Learning algorithms for classifications, regression, and
+                    clustering, with emphasis on discriminative classification
+                    methods such as decision trees, rules, nearest neighbor,
+                    linear models, and naive Bayes
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 class="title">Machine Learning and Data Mining</h4>
-                <p class="description">
-                  Learning algorithms for classifications, regression, and
-                  clustering, with emphasis on discriminative classification
-                  methods such as decision trees, rules, nearest neighbor,
-                  linear models, and naive Bayes
-                </p>
-              </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="200">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-hdd-network"></i>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="200">
+                <div class="icon flex-shrink-0">
+                  <i class="bi bi-hdd-network"></i>
+                </div>
+                <div>
+                  <h4 class="title">Principles of Data Management</h4>
+                  <p class="description">
+                    Fundamental principles underlying data management systems,
+                    including storage management, buffer management,
+                    record-oriented file systems, access methods, query
+                    optimizations, and query processing
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 class="title">Principles of Data Management</h4>
-                <p class="description">
-                  Fundamental principles underlying data management systems,
-                  including storage management, buffer management,
-                  record-oriented file systems, access methods, query
-                  optimizations, and query processing
-                </p>
-              </div>
-            </div>
-            <!-- End Service Item -->
+              <!-- End Service Item -->
 
-            <div
-              class="col-lg-4 col-md-6 service-item d-flex"
-              data-aos="fade-up"
-              data-aos-delay="300">
-              <div class="icon flex-shrink-0">
-                <i class="bi bi-graph-up"></i>
+              <div
+                class="swiper-slide service-item d-flex"
+                data-aos="fade-up"
+                data-aos-delay="300">
+                <div class="icon flex-shrink-0">
+                  <i class="bi bi-graph-up"></i>
+                </div>
+                <div>
+                  <h4 class="title">Scientific Computing</h4>
+                  <p class="description">
+                    Overview of widely used principles and methods of numerical
+                    and scientific computing, including methods in
+                    floating-point, linear algebra, optimization, simulation,
+                    modeling, and probability/statistics
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 class="title">Scientific Computing</h4>
-                <p class="description">
-                  Overview of widely used principles and methods of numerical
-                  and scientific computing, including methods in floating-point,
-                  linear algebra, optimization, simulation, modeling, and
-                  probability/statistics
-                </p>
-              </div>
+              <!-- End Service Item -->
             </div>
-            <!-- End Service Item -->
+            <div class="swiper-pagination position-relative mt-3"></div>
           </div>
         </div>
       </section>
@@ -1060,10 +1122,11 @@
                     >
                   </h5>
                   <p>
-                    A full-stack web application that uses the FitBit API to
-                    sync the user&#x27;s fitness data, which we also use to feed
-                    into machine learning algorithms to predict workouts based
-                    on the user&#x27;s current physical state.
+                    A full-stack web application that uses FitBit data with the
+                    Google Health API to sync the user&#x27;s fitness data,
+                    which we also use to feed into machine learning algorithms
+                    to predict workouts based on the user&#x27;s current
+                    physical state.
                   </p>
                 </div>
               </div>
